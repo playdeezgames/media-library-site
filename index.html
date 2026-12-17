@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Media library</title>
+<style>
+ :root { --bg:#f6f5f2; --fg:#222; --muted:#6b6b6b; --line:#e3e1dc; --card:#fff; --head:#2c3e50; --ok:#2f6b3a; --okbg:#e3f0e1; }
+ @media (prefers-color-scheme: dark) { :root { --bg:#17191c; --fg:#e8e6e1; --muted:#9a9892; --line:#2c2f33; --card:#1f2226; --head:#1b2a38; --ok:#9fd39f; --okbg:#1f3322; } }
+ * { box-sizing: border-box; }
+ body { font: 16px/1.4 system-ui, sans-serif; margin: 0; background: var(--bg); color: var(--fg); }
+ header { background: var(--head); color: #fff; padding: 10px 12px; position: sticky; top: 0; }
+ header h1 { margin: 0 0 8px; font-size: 18px; display: flex; justify-content: space-between; align-items: baseline; }
+ header nav a { color: #fff; margin-left: 14px; font-size: 15px; }
+ header nav a.on { font-weight: 700; text-decoration: none; }
+ .row { display: flex; gap: 8px; }
+ input[type=search] { flex: 1; font-size: 17px; padding: 8px 10px; border-radius: 6px; border: 0; min-width: 0; }
+ button { font-size: 16px; padding: 8px 12px; border-radius: 6px; border: 0; }
+ main { padding: 10px 12px 40px; max-width: 760px; margin: 0 auto; }
+ .note { color: var(--muted); font-size: 14px; margin: 4px 0 10px; }
+ .verdict { padding: 8px 10px; border-radius: 6px; margin-bottom: 10px; font-weight: 600; }
+ .verdict.yes { background: var(--okbg); color: var(--ok); }
+ .verdict.no { background: var(--card); border: 1px solid var(--line); }
+ .card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; margin-bottom: 6px; }
+ .card b { font-weight: 600; }
+ .meta { color: var(--muted); font-size: 14px; }
+ .fmt { font-size: 12px; font-weight: 600; padding: 1px 6px; border-radius: 4px; background: var(--line); margin-right: 6px; }
+ .card a, .meta a { color: inherit; }
+ .miss { color: var(--muted); }
+ video { width: 100%; max-height: 40vh; background: #000; border-radius: 6px; margin-top: 8px; display: none; }
+</style></head><body>
+<header><h1><span>Media library</span><nav><a href="#" id="nav-items">Items</a><a href="#series" id="nav-series">Series</a></nav></h1>
+<div class="row"><input type="search" id="q" placeholder="Title, author, series or ISBN" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button id="scan" hidden>Scan</button></div>
+<video id="cam" playsinline muted></video></header>
+<main id="out"></main>
+<script id="data" type="application/json">{"generated":"December 17, 2026","items":[{"f":"book","t":"A Shelter of Hope","c":"Tracie Peterson","y":1998,"i":"0764221124","p":"Bethany House","e":"Trade paperback","s":"Westward Chronicles","n":"1"},{"f":"book","t":"A Shocker on Shock Street","c":"R. L. Stine","y":1995,"i":"0590483404","p":"Scholastic","e":"paperback","s":"Goosebumps","n":"35"},{"f":"book","t":"A Veiled Reflection","c":"Tracie Peterson","y":2000,"i":"0764221140","p":"Bethany House","e":"Trade paperback","s":"Westward Chronicles","n":"3"},{"f":"book","t":"A Wrinkle in Time","c":"Madeleine L'Engle","y":1962,"i":"0440498058","p":"Dell (Yearling)","e":"Mass market paperback, Yearling Book 010-014","s":"Time Quintet","n":"1"},{"f":"book","t":"Bad Hare Day","c":"R. L. Stine","y":1996,"i":"0590568787","p":"Scholastic","e":"paperback","s":"Goosebumps","n":"41"},{"f":"book","t":"Beauty and the Goblin King","c":"Lidiya Foxglove","y":2017,"i":"9781548774103","p":"CreateSpace Independent Publishing Platform","e":"paperback","s":"Fairy Tale Heat","n":"1"},{"f":"book","t":"Billy Budd, Sailor and Other Stories","c":"Herman Melville","y":1982,"i":"0553210947","p":"Bantam Books","e":"Mass market paperback, Bantam Classic"},{"f":"book","t":"Call Me Vivian: A True Love Story","c":"Katie Scheller","y":2016,"i":"9781424551729","p":"BroadStreet Publishing","e":"Trade paperback"},{"f":"book","t":"Candy Stripers","c":"Lee Wyndham","y":1962,"p":"Scholastic Book Services (TAB Books)","e":"paperback, Scholastic T143, 50¢, 6th printing (May 1962)"},{"f":"book","t":"Charlotte's Web","c":"E. B. White, Garth Williams (illustrator)","y":2006,"i":"9780061120268","p":"HarperEntertainment","e":"paperback, 2006 movie tie-in, marked Not for Individual Sale"},{"f":"book","t":"Dark Master","c":"Raymond Giles","y":1970,"p":"Fawcett Gold Medal","e":"Mass market paperback, Gold Medal M2109, 95¢"},{"f":"book","t":"Disaster","c":"L. Ron Hubbard","y":1987,"i":"0884042898","p":"Bridge Publications","e":"mass market paperback","s":"Mission Earth","n":"8"},{"f":"book","t":"Dragonard","c":"Rupert Gilchrist","y":1976,"i":"0553064525","p":"Bantam Books","e":"Mass market paperback, Bantam first edition (February 1976)","s":"Dragonard","n":"1"},{"f":"book","t":"Duma Key","c":"Stephen King","y":2008,"i":"9781416552512","p":"Scribner","e":"hardcover"},{"f":"book","t":"Earth","c":"David Brin","y":1990,"i":"0553057782","p":"Bantam Books","e":"hardcover"},{"f":"book","t":"Egg Monsters from Mars","c":"R. L. Stine","y":1996,"i":"0590568795","p":"Scholastic","e":"paperback","s":"Goosebumps","n":"42"},{"f":"book","t":"Ender's Game","c":"Orson Scott Card","y":1994,"i":"9780812550702","p":"Tor (Tom Doherty Associates)","e":"mass market paperback, Author's Definitive Edition","s":"Ender's Saga","n":"1"},{"f":"book","t":"Foundation and Earth","c":"Isaac Asimov","y":1987,"i":"0345339967","p":"Del Rey (Ballantine Books)","e":"mass market paperback, first paperback publication","s":"Foundation","n":"7"},{"f":"book","t":"Foundation's Fear","c":"Gregory Benford","y":1998,"i":"0061056383","p":"HarperPrism","e":"Mass market paperback","s":"Second Foundation Trilogy","n":"1"},{"f":"book","t":"Freaky Friday","c":"Mary Rodgers","y":1981,"i":"059011848X","p":"Scholastic Book Services","e":"paperback, edited version, 8th printing, Disney movie tie-in cover"},{"f":"book","t":"Fun with Peanuts","c":"Charles M. Schulz","y":1967,"p":"Fawcett Crest (Fawcett World Library)","e":"mass market paperback, Fawcett Crest K871, 40¢, eighth Fawcett Crest printing (May 1967)"},{"f":"book","t":"Giants in the Earth","c":"O. E. Rölvaag","y":1927,"p":"Harper & Row","e":"Paperback, Perennial Classic"},{"f":"book","t":"Goodbye California","c":"Alistair MacLean","y":1977,"i":"0449238342","p":"Fawcett Crest","e":"Mass market paperback"},{"f":"book","t":"Hidden in a Whisper","c":"Tracie Peterson","y":1999,"i":"0764221132","p":"Bethany House","e":"Trade paperback","s":"Westward Chronicles","n":"2"},{"f":"book","t":"Iroshi","c":"Cary Osborne","y":1995,"i":"0441001300","p":"Ace Books","e":"Mass market paperback"},{"f":"book","t":"Last Shot","c":"Gregg Hurwitz","y":2007,"i":"9780060731472","p":"Harper","e":"Mass market paperback","s":"Tim Rackley","n":"4"},{"f":"book","t":"Lydia's Charm","c":"Wanda E. Brunstetter","y":2010,"i":"9781602600638","p":"Barbour Publishing","e":"Trade paperback"},{"f":"book","t":"Madame Wong's Long-Life Chinese Cookbook","c":"S. T. Ting Wong, Sylvia Schulman","y":1978,"i":"0809275635","p":"Contemporary Books","e":"paperback; West Bend Electric Wok cover"},{"f":"book","t":"Offshore!","c":"Stephen Coulter","y":1968,"p":"Avon","e":"mass market paperback, Avon S317, 60¢, first Avon printing (November 1968), cover by Roger Kastel"},{"f":"book","t":"On a Pale Horse","c":"Piers Anthony","y":1987,"i":"0345338588","p":"Ballantine Books (Del Rey)","e":"Mass market paperback","s":"Incarnations of Immortality","n":"1"},{"f":"book","t":"Plotto: The Master Book of All Plots","c":"William Wallace Cook","y":2011,"i":"9780981928470","p":"Norton Creek Press","e":"paperback, Norton Creek Edition (reproduction of the 1928 original)"},{"f":"book","t":"Podkayne of Mars","c":"Robert A. Heinlein","y":1968,"p":"Avon","e":"mass market paperback, Avon S335, 60¢, seventh printing (November 1968)"},{"f":"book","t":"Pretty Little Things","c":"Jilliane Hoffman","y":2011,"i":"9781593156381","p":"Vanguard Press","e":"Mass market paperback"},{"f":"book","t":"Refugee","c":"Piers Anthony","y":1983,"i":"0380872218","p":"Avon","e":"Mass market paperback","s":"Bio of a Space Tyrant","n":"1"},{"f":"book","t":"Rip Foster in Ride the Gray Planet","c":"Blake Savage (Harold L. Goodwin)","y":1969,"p":"Golden Press (Western Publishing)","e":"paperback, Golden Griffon Space Adventure, first Golden Griffon printing (1969)","s":"Rip Foster","n":"1"},{"f":"book","t":"Scythe","c":"Neal Shusterman","y":2017,"i":"9781442472433","p":"Simon & Schuster Books for Young Readers","e":"Trade paperback","s":"Arc of a Scythe","n":"1"},{"f":"book","t":"Star Trek II: Distress Call!","c":"William Rotsler","y":1982,"i":"0671463896","p":"Wanderer Books (Simon & Schuster)","e":"paperback, $2.95","s":"Plot-Your-Own-Adventure Stories"},{"f":"book","t":"Stories of the Supernatural","c":"Betty M. Owen (editor)","y":1972,"p":"Scholastic Book Services","e":"paperback, Scholastic T896, 75¢, 5th printing (December 1972)"},{"f":"book","t":"Suicide Notes","c":"Michael Thomas Ford","y":2019,"i":"9780062845511","p":"Harper","e":"Trade paperback, 2019 reissue"},{"f":"book","t":"Takedown","c":"Brad Thor","y":2011,"i":"9781451636154","p":"Pocket Books","e":"Mass market paperback","s":"Scot Harvath","n":"5"},{"f":"book","t":"The BFG","c":"Roald Dahl","y":2016,"i":"9780141371443","p":"Puffin","e":"paperback, marked NOT FOR RESALE"},{"f":"book","t":"The Bondmaster","c":"Richard Tresillian","y":1977,"i":"0446893846","p":"Warner Books","e":"Mass market paperback","s":"Bondmaster","n":"1"},{"f":"book","t":"The Cay","c":"Theodore Taylor","y":1969,"i":"0380010038","p":"Avon","e":"Mass market paperback"},{"f":"book","t":"The Cricket in Times Square","c":"George Selden, Garth Williams (illustrator)","y":2008,"i":"9780312380038","p":"Square Fish (Macmillan)","e":"paperback","s":"Chester Cricket and His Friends","n":"1"},{"f":"book","t":"The Da Vinci Code","c":"Dan Brown","y":2006,"i":"1400079179","p":"Anchor Books","e":"Mass market paperback, movie tie-in","s":"Robert Langdon","n":"2"},{"f":"book","t":"The Forgotten Star","c":"Joseph Greene","y":1969,"p":"Golden Press (Western Publishing)","e":"paperback, Golden Griffon Space Mystery 5663, 50¢, first Golden Griffon printing (1969)","s":"Dig Allen Space Explorer","n":"1"},{"f":"book","t":"The Headless Ghost","c":"R. L. Stine","y":1995,"i":"0590568744","p":"Scholastic","e":"paperback","s":"Goosebumps","n":"37"},{"f":"book","t":"The Machine That Changed the World","c":"James P. Womack, Daniel T. Jones, Daniel Roos","y":1990,"i":"0892563508","p":"Rawson Associates","e":"hardcover"},{"f":"book","t":"The MAD Book of Magic and Other Dirty Tricks","c":"Al Jaffee","y":1970,"p":"Signet (New American Library)","e":"mass market paperback, Signet P4163, 60¢, first printing (February 1970)"},{"f":"book","t":"The Nantucket Diet Murders","c":"Virginia Rich","y":1986,"i":"0440162645","p":"Dell","e":"Mass market paperback","s":"Mrs. Potter Mysteries","n":"3"},{"f":"book","t":"The Phantom Tollbooth","c":"Norton Juster, Jules Feiffer (illustrator)","i":"9780394820378","p":"Yearling (Random House)","e":"paperback, Yearling Classic, US $7.99"},{"f":"book","t":"The Red Trailer Mystery","c":"Julie Campbell","y":1977,"i":"0307215253","p":"Golden Press (Western Publishing)","e":"Paperback, cream cover with round illustration","s":"Trixie Belden","n":"2"},{"f":"book","t":"The Scarecrow Walks at Midnight","c":"R. L. Stine","y":1994,"i":"0590477420","p":"Scholastic","e":"paperback","s":"Goosebumps","n":"20"},{"f":"book","t":"The Secret of the Mansion","c":"Julie Campbell","y":2003,"i":"037582412X","p":"Random House","e":"hardcover (2003 reissue)","s":"Trixie Belden","n":"1"},{"f":"book","t":"The Space Magicians","c":"Alden H. Norton (editor); Sam Moskowitz (editor)","y":1971,"i":"0515023930","p":"Pyramid Books","e":"mass market paperback, Pyramid 515-2393-75 (75¢), first printing (January 1971)"},{"f":"book","t":"The Sword of Shannara","c":"Terry Brooks","y":1978,"i":"0345314255","p":"Del Rey (Ballantine Books)","e":"mass market paperback, cover art by Steve Stone","s":"The Sword of Shannara Trilogy","n":"1"},{"f":"book","t":"The Wealth of Nations","c":"Adam Smith","y":2003,"i":"0553585975","p":"Bantam Dell","e":"mass market paperback, Bantam Classic, unabridged"},{"f":"book","t":"These Wicked Revels","c":"Lidiya Foxglove","y":2017,"i":"9781979636193","p":"CreateSpace (self-published)","e":"Trade paperback, print on demand","s":"Fairy Tale Heat","n":"2"},{"f":"book","t":"They Both Die at the End","c":"Adam Silvera","y":2018,"i":"9780062457806","p":"HarperTeen","e":"Trade paperback","s":"Death-Cast","n":"1"},{"f":"book","t":"Thieves' World","c":"Robert Lynn Asprin (editor); Lynn Abbey; Poul Anderson; Marion Zimmer Bradley; John Brunner; Christine DeWees; Joe Haldeman; Andrew Offutt","i":"0441805914","p":"Ace Fantasy Books","e":"mass market paperback, Ace edition, 23rd printing (first Ace edition September 1982)","s":"Thieves' World","n":"1"},{"f":"book","t":"Tom Clancy's Net Force: Hidden Agendas","c":"Tom Clancy, Steve Pieczenik","y":1999,"i":"0425171396","p":"Berkley","e":"Mass market paperback","s":"Net Force","n":"2"},{"f":"book","t":"Tunnel Through Time","c":"Lester del Rey","y":1970,"p":"Scholastic Book Services","e":"paperback, Scholastic TX 1065, 60¢, 3rd printing (December 1970)"},{"f":"book","t":"Villainy Victorious","c":"L. Ron Hubbard","y":1987,"i":"0884042901","p":"Bridge Publications","e":"mass market paperback","s":"Mission Earth","n":"9"},{"f":"book","t":"Welcome to Camp Nightmare","c":"R. L. Stine","y":1993,"i":"0590466194","p":"Scholastic","e":"paperback","s":"Goosebumps","n":"9"},{"f":"book","t":"Wok Cookery","c":"Ceil Dyer","y":1981,"i":"0440196639","p":"Dell","e":"mass market paperback"},{"f":"book","t":"Wool","c":"Hugh Howey","y":2013,"i":"9781476733951","p":"Simon & Schuster","e":"Trade paperback","s":"Silo","n":"1"},{"f":"book","t":"Young Dr. Kildare","c":"Max Brand (Frederick Faust)","y":1941,"p":"Ace Books","e":"Mass market paperback, 40¢ Ace F-series","s":"Dr. Kildare"}],"series":[{"name":"Arc of a Scythe","total":3,"known":true,"have":"1","missing":[{"n":"2","t":"Thunderhead"},{"n":"3","t":"The Toll"}]},{"name":"Bio of a Space Tyrant","total":6,"known":true,"have":"1","missing":[{"n":"2","t":"Mercenary"},{"n":"3","t":"Politician"},{"n":"4","t":"Executive"},{"n":"5","t":"Statesman"},{"n":"6","t":"The Iron Maiden"}]},{"name":"Bondmaster","total":null,"known":false,"have":"1","missing":[]},{"name":"Chester Cricket and His Friends","total":null,"known":false,"have":"1","missing":[]},{"name":"Death-Cast","total":null,"known":false,"have":"1","missing":[]},{"name":"Dig Allen Space Explorer","total":null,"known":false,"have":"1","missing":[]},{"name":"Dr. Kildare","total":null,"known":false,"have":"","missing":[]},{"name":"Dragonard","total":null,"known":false,"have":"1","missing":[]},{"name":"Ender's Saga","total":7,"known":true,"have":"1","missing":[{"n":"1.5","t":"A War of Gifts: An Ender Story"},{"n":"2","t":"Speaker for the Dead"},{"n":"3","t":"Xenocide"},{"n":"4","t":"Children of the Mind"},{"n":"5","t":"Ender in Exile"},{"n":"6","t":"The Last Shadow"}]},{"name":"Fairy Tale Heat","total":null,"known":false,"have":"1-2","missing":[]},{"name":"Foundation","total":7,"known":true,"have":"7","missing":[{"n":"1","t":"Prelude to Foundation"},{"n":"2","t":"Forward the Foundation"},{"n":"3","t":"Foundation"},{"n":"4","t":"Foundation and Empire"},{"n":"5","t":"Second Foundation"},{"n":"6","t":"Foundation's Edge"}]},{"name":"Goosebumps","total":62,"known":true,"have":"9, 20, 35, 37, 41-42","missing":[{"n":"1","t":"Welcome to Dead House"},{"n":"2","t":"Stay Out of the Basement"},{"n":"3","t":"Monster Blood"},{"n":"4","t":"Say Cheese and Die!"},{"n":"5","t":"The Curse of the Mummy's Tomb"},{"n":"6","t":"Let's Get Invisible!"},{"n":"7","t":"Night of the Living Dummy"},{"n":"8","t":"The Girl Who Cried Monster"},{"n":"10","t":"The Ghost Next Door"},{"n":"11","t":"The Haunted Mask"},{"n":"12","t":"Be Careful What You Wish For..."},{"n":"13","t":"Piano Lessons Can Be Murder"},{"n":"14","t":"The Werewolf of Fever Swamp"},{"n":"15","t":"You Can't Scare Me!"},{"n":"16","t":"One Day at HorrorLand"},{"n":"17","t":"Why I'm Afraid of Bees"},{"n":"18","t":"Monster Blood II"},{"n":"19","t":"Deep Trouble"},{"n":"21","t":"Go Eat Worms!"},{"n":"22","t":"Ghost Beach"},{"n":"23","t":"Return of the Mummy"},{"n":"24","t":"Phantom of the Auditorium"},{"n":"25","t":"Attack of the Mutant"},{"n":"26","t":"My Hairiest Adventure"},{"n":"27","t":"A Night in Terror Tower"},{"n":"28","t":"The Cuckoo Clock of Doom"},{"n":"29","t":"Monster Blood III"},{"n":"30","t":"It Came from Beneath the Sink!"},{"n":"31","t":"Night of the Living Dummy II"},{"n":"32","t":"The Barking Ghost"},{"n":"33","t":"The Horror at Camp Jellyjam"},{"n":"34","t":"Revenge of the Lawn Gnomes"},{"n":"36","t":"The Haunted Mask II"},{"n":"38","t":"The Abominable Snowman of Pasadena"},{"n":"39","t":"How I Got My Shrunken Head"},{"n":"40","t":"Night of the Living Dummy III"},{"n":"43","t":"The Beast from the East"},{"n":"44","t":"Say Cheese And Die-Again!"},{"n":"45","t":"Ghost Camp"},{"n":"46","t":"How to Kill a Monster"},{"n":"47","t":"Legend of the Lost Legend"},{"n":"48","t":"Attack of the Jack-O'-Lanterns"},{"n":"49","t":"Vampire Breath"},{"n":"50","t":"Calling All Creeps!"},{"n":"51","t":"Beware, the Snowman"},{"n":"52","t":"How I Learned to Fly"},{"n":"53","t":"Chicken, Chicken"},{"n":"54","t":"Don't Go to Sleep!"},{"n":"55","t":"The Blob That Ate Everyone"},{"n":"56","t":"The Curse of Camp Cold Lake"},{"n":"57","t":"My Best Friend Is Invisible"},{"n":"58","t":"Deep Trouble II"},{"n":"59","t":"The Haunted School"},{"n":"60","t":"Werewolf Skin"},{"n":"61","t":"I Live in Your Basement!"},{"n":"62","t":"Monster Blood IV"}]},{"name":"Incarnations of Immortality","total":8,"known":true,"have":"1","missing":[{"n":"2","t":"Bearing an Hourglass"},{"n":"3","t":"With a Tangled Skein"},{"n":"4","t":"Wielding a Red Sword"},{"n":"5","t":"Being a Green Mother"},{"n":"6","t":"For Love of Evil"},{"n":"7","t":"And Eternity"},{"n":"8","t":"Under a Velvet Cloak"}]},{"name":"Mission Earth","total":9,"known":true,"have":"8-9","missing":[{"n":"1","t":"The Invaders Plan"},{"n":"2","t":"Black Genesis"},{"n":"4","t":"An Alien Affair"},{"n":"5","t":"Fortune of Fear"},{"n":"6","t":"Death Quest"},{"n":"7","t":"Voyage of Vengeance"},{"n":"10","t":"The Doomed Planet"}]},{"name":"Mrs. Potter Mysteries","total":null,"known":false,"have":"3","missing":[{"n":"1","t":null},{"n":"2","t":null}]},{"name":"Net Force","total":null,"known":false,"have":"2","missing":[{"n":"1","t":null}]},{"name":"Plot-Your-Own-Adventure Stories","total":null,"known":false,"have":"","missing":[]},{"name":"Rip Foster","total":null,"known":false,"have":"1","missing":[]},{"name":"Robert Langdon","total":6,"known":true,"have":"2","missing":[{"n":"1","t":"Angels & Demons"},{"n":"3","t":"The Lost Symbol"},{"n":"4","t":"Inferno"},{"n":"5","t":"Origin"},{"n":"6","t":"The Secret of Secrets"}]},{"name":"Scot Harvath","total":null,"known":false,"have":"5","missing":[{"n":"1","t":null},{"n":"2","t":null},{"n":"3","t":null},{"n":"4","t":null}]},{"name":"Second Foundation Trilogy","total":3,"known":true,"have":"1","missing":[{"n":"2","t":"Foundation and Chaos"},{"n":"3","t":"Foundation's Triumph"}]},{"name":"Silo","total":null,"known":false,"have":"1","missing":[]},{"name":"The Sword of Shannara Trilogy","total":3,"known":true,"have":"1","missing":[{"n":"2","t":"The Elfstones of Shannara"},{"n":"3","t":"The Wishsong of Shannara"}]},{"name":"Thieves' World","total":1,"known":true,"have":"1","missing":[]},{"name":"Tim Rackley","total":null,"known":false,"have":"4","missing":[{"n":"1","t":null},{"n":"2","t":null},{"n":"3","t":null}]},{"name":"Time Quintet","total":5,"known":true,"have":"1","missing":[{"n":"2","t":"A Wind in the Door"},{"n":"3","t":"A Swiftly Tilting Planet"},{"n":"4","t":"Many Waters"},{"n":"5","t":"An Acceptable Time"}]},{"name":"Trixie Belden","total":null,"known":false,"have":"1-2","missing":[]},{"name":"Westward Chronicles","total":null,"known":false,"have":"1-3","missing":[]}]}</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent);
+const FMT = {book:"Book", vhs:"VHS", dvd:"DVD", bluray:"Blu-ray", uhd:"4K UHD", cd:"CD", laserdisc:"LaserDisc", other:"Other"};
+const $ = id => document.getElementById(id), out = $("out"), q = $("q");
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
+  .replace(/&/g, " and ").replace(/['’]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+const digits = s => String(s ?? "").toUpperCase().replace(/[^0-9X]/g, "");
+
+// ISBN-10 <-> ISBN-13, so a scanned 978 barcode finds a book recorded by its ISBN-10.
+function isbn10to13(d) { const b = "978" + d.slice(0, 9); let s = 0;
+  for (let i = 0; i < 12; i++) s += (+b[i]) * (i % 2 ? 3 : 1); return b + ((10 - s % 10) % 10); }
+function isbn13to10(d) { if (!d.startsWith("978")) return null; const b = d.slice(3, 12); let s = 0;
+  for (let i = 0; i < 9; i++) s += (+b[i]) * (10 - i); const c = (11 - s % 11) % 11; return b + (c === 10 ? "X" : c); }
+function codes(d) { const set = new Set([d]);
+  if (d.length === 10) set.add(isbn10to13(d)); if (d.length === 13) { const t = isbn13to10(d); if (t) set.add(t); }
+  if (d.length === 12) set.add("0" + d); if (d.length === 13 && d[0] === "0") set.add(d.slice(1)); return set; }
+
+for (const it of D.items) {
+  it._h = norm([it.t, it.c, it.s, it.p, it.e, it.y, FMT[it.f]].join(" "));
+  it._codes = new Set(); for (const c of [it.i, it.u]) if (c) for (const x of codes(digits(c))) it._codes.add(x);
+}
+const label = it => it.s ? esc(it.s) + (it.n ? " #" + esc(it.n) : "") : "";
+const sLink = name => "#series/" + encodeURIComponent(name);
+
+function card(it) {
+  const bits = [it.c, it.y].filter(Boolean).map(esc).join(", ");
+  const more = [it.s ? `<a href="${sLink(it.s)}">${label(it)}</a>` : "", esc(it.e), esc(it.p),
+    it.i ? "ISBN " + esc(it.i) : "", it.u ? "UPC " + esc(it.u) : "", it.k ? esc(it.k) + " copies" : ""].filter(Boolean).join(" · ");
+  return `<div class="card"><span class="fmt">${esc(FMT[it.f] || it.f)}</span><b>${esc(it.t)}</b>` +
+    (bits ? `<div>${bits}</div>` : "") + (more ? `<div class="meta">${more}</div>` : "") + `</div>`;
+}
+
+function find(text) {
+  const d = digits(text);
+  if (d.length >= 8 && d.length === text.replace(/[\s-]/g, "").length) {
+    const want = codes(d); return { code: true, hits: D.items.filter(it => [...want].some(c => it._codes.has(c))) };
+  }
+  const words = norm(text).split(" ").filter(Boolean);
+  return { code: false, hits: D.items.filter(it => words.every(w => it._h.includes(w))) };
+}
+
+function showItems() {
+  const text = q.value.trim();
+  if (!text) {
+    const counts = {}; for (const it of D.items) counts[it.f] = (counts[it.f] || 0) + 1;
+    out.innerHTML = `<p class="note">${D.items.length} titles (${Object.entries(counts).map(([f, n]) => n + " " + esc(FMT[f] || f)).join(", ")}). ` +
+      `Updated ${esc(D.generated)}. Type a title, an author, or the digits of a barcode.</p>` + D.items.map(card).join("");
+    return;
+  }
+  const { code, hits } = find(text);
+  const v = hits.length ? `<div class="verdict yes">${hits.length === 1 ? "You have this" : "You have " + hits.length + " matches"}</div>`
+    : `<div class="verdict no">Not in the library${code ? " (no item with that code)" : ""}</div>`;
+  out.innerHTML = v + hits.map(card).join("") + `<p class="note">List updated ${esc(D.generated)}.</p>`;
+}
+
+function showSeries(name) {
+  if (name) {
+    const s = D.series.find(x => x.name === name), mine = D.items.filter(it => it.s === name);
+    if (!s) { out.innerHTML = `<p>No series named ${esc(name)}.</p>`; return; }
+    const rows = mine.map(it => ({ n: it.n, have: it })).concat(s.missing.map(m => ({ n: m.n, miss: m })));
+    rows.sort((a, b) => (a.n == null) - (b.n == null) || parseFloat(a.n) - parseFloat(b.n));
+    out.innerHTML = `<h2>${esc(s.name)}</h2><p class="note">${mine.length} owned` + (s.total ? ` of ${s.total} known` : "") +
+      (s.missing.length ? `, ${s.missing.length} missing` + (s.known ? "" : " (gaps below the highest owned)") : "") + `</p>` +
+      rows.map(r => r.have ? card(r.have) : `<div class="card miss">#${esc(r.miss.n)} ${esc(r.miss.t || "")} <span class="meta">missing</span></div>`).join("");
+    return;
+  }
+  out.innerHTML = `<p class="note">${D.series.length} series. Missing volumes come from Wikidata where it lists them.</p>` +
+    D.series.map(s => `<div class="card"><a href="${sLink(s.name)}"><b>${esc(s.name)}</b></a>` +
+      `<div class="meta">have #${esc(s.have || "?")}` + (s.total ? ` of ${s.total}` : "") +
+      (s.missing.length ? ` · missing ${s.missing.map(m => "#" + esc(m.n)).join(", ")}` : "") + `</div></div>`).join("");
+}
+
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  const inSeries = h === "series" || h.startsWith("series/");
+  $("nav-items").className = inSeries ? "" : "on"; $("nav-series").className = inSeries ? "on" : "";
+  if (inSeries) showSeries(h.slice(7)); else showItems();
+}
+q.addEventListener("input", () => { if (location.hash) history.replaceState(null, "", location.pathname); route(); });
+window.addEventListener("hashchange", route);
+route();
+
+// Barcode scanning where the browser has it (Chrome on Android); elsewhere type the digits.
+if ("BarcodeDetector" in window && navigator.mediaDevices) {
+  const btn = $("scan"), cam = $("cam"); btn.hidden = false; let stream = null;
+  const stop = () => { if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; cam.style.display = "none"; btn.textContent = "Scan"; };
+  btn.onclick = async () => {
+    if (stream) return stop();
+    try {
+      const det = new BarcodeDetector({ formats: ["ean_13", "ean_8", "upc_a", "upc_e"] });
+      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+      cam.srcObject = stream; cam.style.display = "block"; btn.textContent = "Stop"; await cam.play();
+      const tick = async () => { if (!stream) return;
+        const found = await det.detect(cam).catch(() => []);
+        if (found.length) { q.value = found[0].rawValue; stop(); history.replaceState(null, "", location.pathname); route(); }
+        else requestAnimationFrame(tick); };
+      tick();
+    } catch (err) { stop(); out.insertAdjacentHTML("afterbegin", `<p class="note">Camera unavailable: ${esc(err.message)}</p>`); }
+  };
+}
+</script></body></html>
